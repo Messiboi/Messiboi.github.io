@@ -76,6 +76,20 @@
       text-decoration: none;
     }
 
+    main, footer {
+      position: relative;
+      z-index: 1;
+    }
+
+    #bgBubblesCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
     .container {
       width: 100%;
       max-width: 1060px;
@@ -196,15 +210,6 @@
       overflow: hidden;
       padding: 60px 0 36px;
       border-bottom: 1px solid var(--border);
-    }
-
-    #heroBubblesCanvas {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 0;
     }
 
     .hero::before {
@@ -1032,6 +1037,7 @@
   </style>
 </head>
 <body>
+  <canvas id="bgBubblesCanvas" aria-hidden="true"></canvas>
   <header class="topbar">
     <div class="container topbar-inner">
       <a href="#top" class="brand">Messi Boi</a>
@@ -1057,7 +1063,6 @@
 
   <main id="top">
     <section class="hero">
-      <canvas id="heroBubblesCanvas" aria-hidden="true"></canvas>
       <div class="container hero-grid">
         <div>
           <div class="profile-badge-row hero-reveal">
@@ -1606,75 +1611,78 @@
         });
       }
 
-      // Hero Ambient Floating Emerald/Gold Bubbles
-      const heroCanvas = document.getElementById("heroBubblesCanvas");
-      if (heroCanvas && heroCanvas.parentElement) {
-        const hCtx = heroCanvas.getContext("2d");
-        const heroEl = heroCanvas.parentElement;
-        let hw = 0, hh = 0, hBubbles = [];
+      // Full-Page Ambient Floating Emerald & Champagne-Gold Bubbles
+      const bgCanvas = document.getElementById("bgBubblesCanvas");
+      if (bgCanvas) {
+        const bCtx = bgCanvas.getContext("2d");
+        let bw = 0, bh = 0, bgBubbles = [];
 
-        function resizeHeroBubbles() {
+        function resizeBgBubbles() {
           const dpr = Math.min(window.devicePixelRatio || 1, 2);
-          hw = heroEl.clientWidth;
-          hh = heroEl.clientHeight;
-          heroCanvas.width = hw * dpr;
-          heroCanvas.height = hh * dpr;
-          hCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          bw = window.innerWidth;
+          bh = window.innerHeight;
+          bgCanvas.width = bw * dpr;
+          bgCanvas.height = bh * dpr;
+          bCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
         }
 
-        function initHeroBubbles() {
-          const count = hw < 640 ? 12 : 20;
-          hBubbles = [];
+        function initBgBubbles() {
+          const count = bw < 640 ? 16 : 28;
+          bgBubbles = [];
           for (let i = 0; i < count; i++) {
-            hBubbles.push({
-              x: Math.random() * hw,
-              y: Math.random() * hh,
-              r: Math.random() * 14 + 6,
-              vx: (Math.random() - 0.5) * 0.35,
-              vy: -(Math.random() * 0.45 + 0.2),
+            bgBubbles.push({
+              x: Math.random() * bw,
+              y: Math.random() * bh,
+              r: Math.random() * 18 + 8,
+              vx: (Math.random() - 0.5) * 0.36,
+              vy: (Math.random() - 0.5) * 0.36 - 0.14,
               isGold: i % 2 === 0,
-              alpha: Math.random() * 0.16 + 0.08
+              alpha: Math.random() * 0.12 + 0.06
             });
           }
         }
 
-        function tickHeroBubbles() {
-          hCtx.clearRect(0, 0, hw, hh);
+        function tickBgBubbles() {
+          bCtx.clearRect(0, 0, bw, bh);
           const isDark = root.getAttribute("data-theme") === "dark";
 
-          for (let i = 0; i < hBubbles.length; i++) {
-            const b = hBubbles[i];
+          for (let i = 0; i < bgBubbles.length; i++) {
+            const b = bgBubbles[i];
             b.x += b.vx;
             b.y += b.vy;
 
-            if (b.y + b.r < -10) {
-              b.y = hh + b.r + 10;
-              b.x = Math.random() * hw;
-            }
-            if (b.x - b.r < -10) b.x = hw + b.r;
-            if (b.x + b.r > hw + 10) b.x = -b.r;
+            if (b.y + b.r < -12) b.y = bh + b.r + 12;
+            if (b.y - b.r > bh + 12) b.y = -b.r - 12;
+            if (b.x + b.r < -12) b.x = bw + b.r + 12;
+            if (b.x - b.r > bw + 12) b.x = -b.r - 12;
 
-            hCtx.beginPath();
-            hCtx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+            const grad = bCtx.createRadialGradient(b.x, b.y, 0, b.x, b.y, b.r);
             if (b.isGold) {
-              hCtx.fillStyle = "rgba(212, 175, 106, " + b.alpha.toFixed(3) + ")";
-              hCtx.strokeStyle = "rgba(212, 175, 106, " + (b.alpha * 1.8).toFixed(3) + ")";
+              grad.addColorStop(0, "rgba(212, 175, 106, " + (b.alpha * 1.45).toFixed(3) + ")");
+              grad.addColorStop(1, "rgba(212, 175, 106, 0)");
+              bCtx.strokeStyle = "rgba(212, 175, 106, " + (b.alpha * 1.35).toFixed(3) + ")";
             } else {
-              hCtx.fillStyle = isDark ? "rgba(28, 118, 92, " + (b.alpha * 1.4).toFixed(3) + ")" : "rgba(11, 59, 46, " + b.alpha.toFixed(3) + ")";
-              hCtx.strokeStyle = isDark ? "rgba(64, 172, 138, " + (b.alpha * 1.6).toFixed(3) + ")" : "rgba(11, 59, 46, " + (b.alpha * 1.5).toFixed(3) + ")";
+              const em = isDark ? "32, 134, 104" : "11, 59, 46";
+              grad.addColorStop(0, "rgba(" + em + ", " + (b.alpha * 1.5).toFixed(3) + ")");
+              grad.addColorStop(1, "rgba(" + em + ", 0)");
+              bCtx.strokeStyle = "rgba(" + em + ", " + (b.alpha * 1.25).toFixed(3) + ")";
             }
-            hCtx.fill();
-            hCtx.lineWidth = 1;
-            hCtx.stroke();
+
+            bCtx.beginPath();
+            bCtx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+            bCtx.fillStyle = grad;
+            bCtx.fill();
+            bCtx.lineWidth = 0.8;
+            bCtx.stroke();
           }
 
-          requestAnimationFrame(tickHeroBubbles);
+          requestAnimationFrame(tickBgBubbles);
         }
 
-        resizeHeroBubbles();
-        initHeroBubbles();
-        requestAnimationFrame(tickHeroBubbles);
-        window.addEventListener("resize", resizeHeroBubbles);
+        resizeBgBubbles();
+        initBgBubbles();
+        requestAnimationFrame(tickBgBubbles);
+        window.addEventListener("resize", resizeBgBubbles);
       }
 
       // Signature 3: Interactive Physics Ecosystem & Skill Orbs (Freely Roaming + Mouse/Tap Repulsion)
