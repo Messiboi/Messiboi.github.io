@@ -3,7 +3,7 @@
 <html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Messi Boi (@messi_boii) — AI Engineer &amp; Web3 Operator</title>
   <link rel="icon" type="image/png" href="https://unavatar.io/twitter/messi_boii" />
   <link rel="apple-touch-icon" href="https://unavatar.io/twitter/messi_boii" />
@@ -61,6 +61,12 @@
       scroll-behavior: auto !important;
     }
 
+    html {
+      max-width: 100vw;
+      overflow-x: hidden;
+      overflow-x: clip;
+    }
+
     body {
       font-family: var(--font-sans);
       background-color: var(--bg);
@@ -68,12 +74,20 @@
       line-height: 1.65;
       -webkit-font-smoothing: antialiased;
       transition: background-color 0.25s ease, color 0.25s ease;
+      max-width: 100vw;
       overflow-x: hidden;
+      overflow-x: clip;
     }
 
     a {
       color: inherit;
       text-decoration: none;
+    }
+
+    main, section, footer, .marquee-section, .marquee-viewport, .pow-section {
+      max-width: 100%;
+      overflow-x: hidden;
+      overflow-x: clip;
     }
 
     main, footer {
@@ -772,6 +786,7 @@
       height: 100%;
       display: block;
       cursor: grab;
+      touch-action: pan-y;
     }
 
     #orbsCanvas:active {
@@ -1075,6 +1090,28 @@
 
       .orbs-canvas-wrap {
         height: 260px;
+      }
+    }
+
+    @media (max-width: 767px) {
+      .pow-grid {
+        perspective: none;
+      }
+
+      .topbar-inner {
+        padding-top: 8px;
+        padding-bottom: 8px;
+        flex-wrap: wrap;
+      }
+
+      .btn {
+        padding: 8px 14px;
+        font-size: 0.84rem;
+      }
+
+      .authority-pill {
+        font-size: 0.74rem;
+        padding: 5px 10px;
       }
     }
 
@@ -1622,7 +1659,7 @@
       if (window.gsap && window.ScrollTrigger) {
         gsap.registerPlugin(ScrollTrigger);
 
-        if (window.Lenis && !prefersReducedMotion) {
+        if (window.Lenis && window.matchMedia && window.matchMedia("(pointer: fine)").matches && !prefersReducedMotion) {
           const lenis = new Lenis({
             duration: 1.15,
             easing: function (t) {
@@ -1666,10 +1703,11 @@
         });
 
         // Signature 2: 3D Scroll-Stand / Runway Proof-of-Work Reveal
+        const use3DTilt = window.innerWidth >= 768;
         cards.forEach(function (card) {
           gsap.fromTo(
             card,
-            { rotateX: 14, y: 34, opacity: 0.72 },
+            { rotateX: use3DTilt ? 14 : 0, y: use3DTilt ? 34 : 20, opacity: 0.72 },
             {
               rotateX: 0,
               y: 0,
@@ -1686,8 +1724,8 @@
         });
       }
 
-      // Lerp-Smoothed Hero Spotlight + Card Spotlights + Magnetic CTAs (Desktop Fine Pointer)
-      if (isFinePointer) {
+      // Lerp-Smoothed Hero Spotlight + Card Spotlights + Magnetic CTAs (Desktop Fine Pointer >= 768px)
+      if (isFinePointer && window.innerWidth >= 768) {
         const heroEl = document.querySelector(".hero");
         const heroSpot = document.getElementById("heroSpotlight");
         if (heroEl && heroSpot) {
