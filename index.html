@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Messi Boi (@messi_boii) — Digital CV &amp; Proof of Work</title>
+  <meta name="description" content="Digital CV &amp; Proof-of-Work Portfolio of Messi Boi (@messi_boii) — Web3 &amp; DeSci Operator, AI &amp; Automation Builder, Enterprise IT." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #faf7f0;
+      --bg-elevated: #ffffff;
+      --bg-subtle: #f3ede0;
+      --text: #10203b;
+      --text-muted: #4b5a73;
+      --navy: #0c1b33;
+      --navy-soft: #1a3258;
+      --gold: #b8944f;
+      --gold-light: #d4b87c;
+      --gold-tint: rgba(184, 148, 79, 0.12);
+      --border: rgba(16, 32, 59, 0.1);
+      --shadow: 0 10px 30px rgba(12, 27, 51, 0.06);
+      --radius: 14px;
+      --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0a1322;
+      --bg-elevated: #111e34;
+      --bg-subtle: #162540;
+      --text: #f3efe6;
+      --text-muted: #b6c0d1;
+      --navy: #f7f2e7;
+      --navy-soft: #d9cfa8;
+      --gold: #d4b475;
+      --gold-light: #e5cb96;
+      --gold-tint: rgba(212, 180, 117, 0.14);
+      --border: rgba(243, 239, 230, 0.12);
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Top Navigation */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      background: color-mix(in srgb, var(--bg) 86%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 68px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-serif);
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: 0.01em;
+    }
+
+    .brand-crest {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold);
+      display: grid;
+      place-items: center;
+      font-size: 0.95rem;
+      color: var(--gold);
+      background: var(--gold-tint);
+      font-family: var(--font-serif);
+      font-weight: 700;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      font-family: var(--font-sans);
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text);
+      transition: transform 0.15s ease, border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--gold);
+      box-shadow: 0 4px 14px rgba(184, 148, 79, 0.16);
+    }
+
+    .btn-primary {
+      background: var(--navy);
+      color: #faf7f0;
+      border-color: var(--navy);
+    }
+
+    [data-theme="dark"] .btn-primary {
+      background: var(--gold);
+      color: #0a1322;
+      border-color: var(--gold);
+    }
+
+    .btn-primary:hover {
+      border-color: var(--gold);
+      box-shadow: 0 6px 20px rgba(184, 148, 79, 0.28);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 44px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--gold);
+      margin-bottom: 14px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 24px;
+      height: 1.5px;
+      background: var(--gold);
+      display: inline-block;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2.5rem, 5vw, 3.6rem);
+      line-height: 1.08;
+      color: var(--navy);
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .handle-link {
+      color: var(--gold);
+      font-weight: 600;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.2s ease;
+    }
+
+    .handle-link:hover {
+      border-bottom-color: var(--gold);
+    }
+
+    .hero-subtitle {
+      font-size: 1.08rem;
+      color: var(--text-muted);
+      max-width: 60ch;
+      margin-bottom: 24px;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .royal-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--gold);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .royal-card-title {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 12px;
+    }
+
+    .pillar-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+
+    .pillar-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .pillar-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--gold);
+      margin-top: 8px;
+      flex-shrink: 0;
+    }
+
+    /* Automation Pitch Section */
+    .pitch-section {
+      padding: 44px 0;
+    }
+
+    .pitch-box {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #0c1b33 0%, #152b4f 100%);
+      color: #faf7f0;
+      border-radius: 18px;
+      padding: 36px;
+      border: 1px solid rgba(212, 180, 117, 0.35);
+      box-shadow: 0 18px 40px rgba(12, 27, 51, 0.16);
+      display: grid;
+      grid-template-columns: 1.6fr 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .pitch-box .eyebrow {
+      color: #e5cb96;
+    }
+
+    .pitch-box .eyebrow::before {
+      background: #e5cb96;
+    }
+
+    .pitch-box h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.85rem, 3.2vw, 2.45rem);
+      line-height: 1.15;
+      color: #ffffff;
+      margin-bottom: 12px;
+    }
+
+    .pitch-box p {
+      color: rgba(250, 247, 240, 0.86);
+      font-size: 0.98rem;
+      margin-bottom: 18px;
+    }
+
+    .pitch-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pitch-tag {
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(212, 180, 117, 0.14);
+      border: 1px solid rgba(212, 180, 117, 0.35);
+      color: #f3dfb3;
+    }
+
+    .pitch-cta-panel {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(212, 180, 117, 0.28);
+      border-radius: 14px;
+      padding: 24px;
+      text-align: left;
+    }
+
+    .pitch-cta-panel h3 {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      color: #f3dfb3;
+      margin-bottom: 8px;
+    }
+
+    .pitch-cta-panel p {
+      font-size: 0.9rem;
+      margin-bottom: 18px;
+    }
+
+    .btn-gold {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 12px 18px;
+      border-radius: 999px;
+      background: #d4b475;
+      color: #0c1b33;
+      font-weight: 700;
+      font-size: 0.92rem;
+      transition: transform 0.15s ease, background-color 0.2s ease;
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-1px);
+      background: #e5cb96;
+    }
+
+    /* Proof of Work Section */
+    .pow-section {
+      padding: 24px 0 64px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .section-header h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.9rem, 3.2vw, 2.5rem);
+      color: var(--navy);
+      line-height: 1.15;
+    }
+
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-tab {
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      font-weight: 600;
+      font-family: var(--font-sans);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-tab:hover {
+      border-color: var(--gold);
+      color: var(--navy);
+    }
+
+    .filter-tab.active {
+      background: var(--navy);
+      color: #faf7f0;
+      border-color: var(--navy);
+    }
+
+    [data-theme="dark"] .filter-tab.active {
+      background: var(--gold);
+      color: #0a1322;
+      border-color: var(--gold);
+    }
+
+    .pow-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .pow-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform 0.18s ease, border-color 0.2s ease;
+    }
+
+    .pow-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold);
+    }
+
+    .pow-card.hidden {
+      display: none;
+    }
+
+    .pow-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pow-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--gold-tint);
+      color: var(--gold);
+      border: 1px solid color-mix(in srgb, var(--gold) 35%, transparent);
+    }
+
+    .pow-card h3 {
+      font-family: var(--font-serif);
+      font-size: 1.42rem;
+      color: var(--navy);
+      line-height: 1.2;
+    }
+
+    .pow-card p {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+    }
+
+    .pow-highlights {
+      list-style: none;
+      display: grid;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .pow-highlights li {
+      position: relative;
+      padding-left: 16px;
+      font-size: 0.89rem;
+      color: var(--text);
+    }
+
+    .pow-highlights li::before {
+      content: "◆";
+      position: absolute;
+      left: 0;
+      top: 1px;
+      font-size: 0.65rem;
+      color: var(--gold);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 40px;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    /* Responsive */
+    @media (max-width: 860px) {
+      .hero-grid,
+      .pitch-box,
+      .pow-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 44px 0 32px;
+      }
+
+      .pitch-box {
+        padding: 26px;
+      }
+    }
+
+    /* Print / PDF */
+    @media print {
+      :root {
+        --bg: #ffffff;
+        --bg-elevated: #ffffff;
+        --text: #10203b;
+        --text-muted: #3f4d63;
+        --navy: #0c1b33;
+        --border: rgba(16, 32, 59, 0.16);
+        --shadow: none;
+      }
+
+      body {
+        background: #ffffff !important;
+        color: #10203b !important;
+      }
+
+      .topbar-actions,
+      .filter-tabs {
+        display: none !important;
+      }
+
+      .topbar {
+        position: static;
+        border-bottom: 1px solid #d9cfa8;
+      }
+
+      .pow-card {
+        break-inside: avoid;
+        box-shadow: none;
+      }
+
+      .pow-card.hidden {
+        display: flex !important;
+      }
+
+      .pitch-box {
+        background: #0c1b33 !important;
+        color: #ffffff !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand">
+        <span class="brand-crest" aria-hidden="true">M</span>
+        <span>Messi Boi</span>
+      </a>
+      <div class="topbar-actions">
+        <a class="btn" href="https://x.com/messi_boii" target="_blank" rel="noopener noreferrer">
+          X / @messi_boii
+        </a>
+        <button type="button" class="btn" id="themeToggle" aria-label="Toggle dark or light mode">
+          <span id="themeIcon" aria-hidden="true">◐</span>
+          <span id="themeLabel">Dark Mode</span>
+        </button>
+        <button type="button" class="btn btn-primary" id="printBtn">
+          Print / Save PDF
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Digital CV &amp; Proof of Work</div>
+          <h1>Messi Boi</h1>
+          <p class="hero-subtitle">
+            Web3 &amp; DeSci operator, AI &amp; workflow automation builder, and enterprise software engineer.
+            Connecting decentralized science, community operations, and practical AI systems —
+            <a class="handle-link" href="https://x.com/messi_boii" target="_blank" rel="noopener noreferrer">@messi_boii</a>.
+          </p>
+          <div class="hero-cta-row">
+            <a class="btn btn-primary" href="https://x.com/messi_boii" target="_blank" rel="noopener noreferrer">
+              Connect on X (@messi_boii)
+            </a>
+            <a class="btn" href="#proof-of-work">Explore Proof of Work</a>
+          </div>
+        </div>
+
+        <aside class="royal-card" aria-label="Core Focus Areas">
+          <h2 class="royal-card-title">Core Focus</h2>
+          <ul class="pillar-list">
+            <li><span class="pillar-dot" aria-hidden="true"></span><span><strong>Web3 &amp; DeSci Operations:</strong> Community architecture, QA, partner strategy, and ecosystem events.</span></li>
+            <li><span class="pillar-dot" aria-hidden="true"></span><span><strong>AI &amp; Workflow Automation:</strong> Multi-agent pipelines, n8n + Docker orchestration, WhatsApp &amp; Telegram bots.</span></li>
+            <li><span class="pillar-dot" aria-hidden="true"></span><span><strong>Events, Media &amp; Education:</strong> Bilingual English &amp; Marathi content on Bitcoin, Web3, and AI.</span></li>
+            <li><span class="pillar-dot" aria-hidden="true"></span><span><strong>Enterprise IT Foundation:</strong> Software engineering, enterprise SQL, and structured data systems.</span></li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section class="pitch-section" aria-labelledby="automation-pitch-heading">
+      <div class="container">
+        <div class="pitch-box">
+          <div>
+            <div class="eyebrow">For Small &amp; Growing Businesses</div>
+            <h2 id="automation-pitch-heading">Custom AI Agents, Bots &amp; Workflow Automations</h2>
+            <p>
+              Save hours every week by automating customer inquiries, lead qualification, internal alerts,
+              and repetitive operations. I design and deploy reliable AI agents, WhatsApp &amp; Telegram bots,
+              and end-to-end n8n workflows tailored to your business.
+            </p>
+            <div class="pitch-tags">
+              <span class="pitch-tag">Custom AI Agents</span>
+              <span class="pitch-tag">WhatsApp &amp; Telegram Bots</span>
+              <span class="pitch-tag">n8n &amp; Docker Workflows</span>
+              <span class="pitch-tag">Lead &amp; Ops Automation</span>
+            </div>
+          </div>
+
+          <div class="pitch-cta-panel">
+            <h3>Ready to Automate?</h3>
+            <p>
+              Tell me what slows your team down. Let’s map out a clean, practical automation system for your business.
+            </p>
+            <a class="btn-gold" href="https://x.com/messi_boii" target="_blank" rel="noopener noreferrer">
+              DM @messi_boii on X &rarr;
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pow-section" id="proof-of-work" aria-labelledby="pow-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="eyebrow">Verified Track Record</div>
+            <h2 id="pow-heading">Proof of Work</h2>
+          </div>
+          <div class="filter-tabs" role="tablist" aria-label="Filter proof of work by category">
+            <button type="button" class="filter-tab active" data-filter="all" role="tab" aria-selected="true">All</button>
+            <button type="button" class="filter-tab" data-filter="web3-desci" role="tab" aria-selected="false">Web3 &amp; DeSci</button>
+            <button type="button" class="filter-tab" data-filter="ai-automation" role="tab" aria-selected="false">AI &amp; Automation</button>
+            <button type="button" class="filter-tab" data-filter="events-media" role="tab" aria-selected="false">Events &amp; Media</button>
+            <button type="button" class="filter-tab" data-filter="enterprise-it" role="tab" aria-selected="false">Enterprise IT</button>
+          </div>
+        </div>
+
+        <div class="pow-grid" id="powGrid">
+          <article class="pow-card" data-categories="web3-desci ai-automation">
+            <div class="pow-meta">
+              <span class="pow-badge">Web3 &amp; DeSci · AI &amp; Automation</span>
+            </div>
+            <h3>AxonDAO &amp; AxonOS</h3>
+            <p>
+              Core operations and technical testing across decentralized science infrastructure and automated intelligence feeds.
+            </p>
+            <ul class="pow-highlights">
+              <li>Community operations and structured QA testing across product releases.</li>
+              <li>Automated RSS-to-Telegram and Slack science &amp; security alert workflows using Docker + n8n.</li>
+            </ul>
+          </article>
+
+          <article class="pow-card" data-categories="web3-desci">
+            <div class="pow-meta">
+              <span class="pow-badge">Web3 &amp; DeSci</span>
+            </div>
+            <h3>Forbes Web3</h3>
+            <p>
+              Legacy Pass member &amp; operator contributing to ecosystem growth and collaborative strategy.
+            </p>
+            <ul class="pow-highlights">
+              <li>Community strategy and cross-ecosystem partner engagement.</li>
+              <li>Active participation and contribution in roadmap workshops.</li>
+            </ul>
+          </article>
+
+          <article class="pow-card" data-categories="web3-desci">
+            <div class="pow-meta">
+              <span class="pow-badge">Web3 &amp; DeSci</span>
+            </div>
+            <h3>Arkreen Network</h3>
+            <p>
+              Supporting decentralized renewable energy adoption and climate-positive Web3 participation.
+            </p>
+            <ul class="pow-highlights">
+              <li>Authored GreenBTC operational guides for community onboarding.</li>
+              <li>Supported renewable-energy Web3 community initiatives.</li>
+            </ul>
+          </article>
+
+          <article class="pow-card" data-categories="events-media web3-desci">
+            <div class="pow-meta">
+              <span class="pow-badge">Events &amp; Media · Web3 &amp; DeSci</span>
+            </div>
+            <h3>DeSci Asia &amp; Desync Talks</h3>
+            <p>
+              Building regional decentralized science communities and flagship in-person gatherings.
+            </p>
+            <ul class="pow-highlights">
+              <li>Founder of Desync Talks.</li>
+              <li>Co-organizer, host, and speaker at World of DeSci @DEVCON VIII, India (Mumbai).</li>
+            </ul>
+          </article>
+
+          <article class="pow-card" data-categories="web3-desci">
+            <div class="pow-meta">
+              <span class="pow-badge">Web3 &amp; DeSci</span>
+            </div>
+            <h3>AyurLib</h3>
+            <p>
+              Preserving traditional botanical wisdom through structured, verifiable digital architecture.
+            </p>
+            <ul class="pow-highlights">
+              <li>On-chain Ayurvedic &amp; botanical knowledge platform.</li>
+            </ul>
+          </article>
+
+          <article class="pow-card" data-categories="ai-automation">
+            <div class="pow-meta">
+              <span class="pow-badge">AI &amp; Automation</span>
+            </div>
+            <h3>AI &amp; Automation Builds</h3>
+            <p>
+              Practical multi-agent systems, messaging bots, and analytical tooling designed for real-world workflows.
+            </p>
+            <ul class="pow-highlights">
+              <li>Multi-agent AI community moderation workflows (Hermes Agent + n8n).</li>
+              <li>AI architectural visualization bot concepts (2D floor plans &amp; 3D walkthroughs via WhatsApp/Telegram).</li>
+              <li>QR-linked blockchain product verification concepts &amp; automated crypto copy-trading analytics.</li>
+            </ul>
+          </article>
+
+          <article class="pow-card" data-categories="events-media">
+            <div class="pow-meta">
+              <span class="pow-badge">Events &amp; Media</span>
+            </div>
+            <h3>Educational Content</h3>
+            <p>
+              Making emerging technology accessible across languages and short-form digital formats.
+            </p>
+            <ul class="pow-highlights">
+              <li>Short-form reels &amp; AI-avatar educational videos explaining Bitcoin, Web3, and AI.</li>
+              <li>Produced in both English and Marathi for broader community reach.</li>
+            </ul>
+          </article>
+
+          <article class="pow-card" data-categories="enterprise-it">
+            <div class="pow-meta">
+              <span class="pow-badge">Enterprise IT</span>
+            </div>
+            <h3>Accenture</h3>
+            <p>
+              Enterprise delivery foundation in structured engineering and large-scale data environments.
+            </p>
+            <ul class="pow-highlights">
+              <li>Software engineering, enterprise SQL, and production data systems.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>Messi Boi &middot; <a class="handle-link" href="https://x.com/messi_boii" target="_blank" rel="noopener noreferrer">@messi_boii</a></span>
+      <span>Digital CV &amp; Proof-of-Work Portfolio</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const themeToggle = document.getElementById("themeToggle");
+      const themeLabel = document.getElementById("themeLabel");
+      const printBtn = document.getElementById("printBtn");
+      const filterTabs = document.querySelectorAll(".filter-tab");
+      const cards = document.querySelectorAll(".pow-card");
+
+      const savedTheme = localStorage.getItem("theme");
+      if (savedTheme === "dark" || savedTheme === "light") {
+        root.setAttribute("data-theme", savedTheme);
+        themeLabel.textContent = savedTheme === "dark" ? "Light Mode" : "Dark Mode";
+      }
+
+      themeToggle.addEventListener("click", function () {
+        const current = root.getAttribute("data-theme") === "dark" ? "dark" : "light";
+        const next = current === "dark" ? "light" : "dark";
+        root.setAttribute("data-theme", next);
+        localStorage.setItem("theme", next);
+        themeLabel.textContent = next === "dark" ? "Light Mode" : "Dark Mode";
+      });
+
+      printBtn.addEventListener("click", function () {
+        window.print();
+      });
+
+      filterTabs.forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          const filter = tab.getAttribute("data-filter");
+
+          filterTabs.forEach(function (t) {
+            const isActive = t === tab;
+            t.classList.toggle("active", isActive);
+            t.setAttribute("aria-selected", isActive ? "true" : "false");
+          });
+
+          cards.forEach(function (card) {
+            const categories = (card.getAttribute("data-categories") || "").split(" ");
+            const show = filter === "all" || categories.includes(filter);
+            card.classList.toggle("hidden", !show);
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
