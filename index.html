@@ -1,16 +1,20 @@
 <!-- DESIGN & ANIMATION LOCKED: Future monthly updates must ONLY add/update Proof-of-Work items and NEVER alter or remove the theme, full-page #bgBubblesCanvas, #orbsCanvas, Hero Opening Highlight, Authority Highlights Strip, GSAP/Lenis animations, navbar, or privacy rules. -->
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Messi Boi (@messi_boii) — AI Engineer &amp; Web3 Operator</title>
   <link rel="icon" type="image/png" href="https://unavatar.io/twitter/messi_boii" />
   <link rel="apple-touch-icon" href="https://unavatar.io/twitter/messi_boii" />
-  <meta name="description" content="Digital CV &amp; Proof-of-Work Portfolio of Messi Boi (@messi_boii) — AI &amp; Automation Engineer, Web3 &amp; DeSci Operator, Enterprise IT." />
+  <meta name="description"
+    content="Digital CV &amp; Proof-of-Work Portfolio of Messi Boi (@messi_boii) — AI &amp; Automation Engineer, Web3 &amp; DeSci Operator, Enterprise IT." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
   <style>
     :root {
       --bg: #F7F5F0;
@@ -47,13 +51,16 @@
       --spotlight: rgba(212, 175, 106, 0.17);
     }
 
-    *, *::before, *::after {
+    *,
+    *::before,
+    *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
     }
 
-    html.lenis, html.lenis body {
+    html.lenis,
+    html.lenis body {
       height: auto;
     }
 
@@ -84,7 +91,9 @@
       text-decoration: none;
     }
 
-    main, footer, .pow-section {
+    main,
+    footer,
+    .pow-section {
       max-width: 100%;
       overflow-x: hidden;
       overflow-x: clip;
@@ -95,7 +104,8 @@
       overflow: hidden;
     }
 
-    main, footer {
+    main,
+    footer {
       position: relative;
       z-index: 1;
     }
@@ -229,6 +239,11 @@
       overflow: hidden;
       padding: 60px 0 36px;
       border-bottom: 1px solid var(--border);
+      background-color: var(--bg);
+    }
+
+    [data-theme="light"] .hero {
+      background-color: #F7F5F0;
     }
 
     .hero::before {
@@ -240,7 +255,7 @@
       max-width: 920px;
       height: 520px;
       transform: translateX(-50%);
-      background: radial-gradient(ellipse at center, rgba(198, 161, 91, 0.14) 0%, rgba(11, 59, 46, 0.06) 42%, transparent 72%);
+      background: radial-gradient(ellipse at center, rgba(198, 161, 91, 0.11) 0%, rgba(11, 59, 46, 0.03) 44%, transparent 72%);
       pointer-events: none;
       z-index: 0;
       animation: emeraldAura 10s ease-in-out infinite;
@@ -250,11 +265,27 @@
       background: radial-gradient(ellipse at center, rgba(212, 175, 106, 0.14) 0%, rgba(18, 82, 62, 0.22) 48%, transparent 74%);
     }
 
+    [data-theme="light"] #heroSpotlight {
+      background: radial-gradient(circle, rgba(198, 161, 91, 0.14) 0%, rgba(11, 59, 46, 0.04) 44%, transparent 70%);
+    }
+
+    [data-theme="light"] .hero h1,
+    [data-theme="light"] .hero-shimmer-phrase {
+      color: #0B3B2E;
+    }
+
+    [data-theme="light"] .hero-subtitle {
+      color: #2D4A3F;
+    }
+
     @keyframes emeraldAura {
-      0%, 100% {
+
+      0%,
+      100% {
         opacity: 0.72;
         transform: translateX(-50%) scale(1);
       }
+
       50% {
         opacity: 1;
         transform: translateX(-50%) scale(1.06);
@@ -371,11 +402,19 @@
     }
 
     @keyframes haloBreath {
-      0%, 100% { opacity: 0.65; }
-      50% { opacity: 0.95; }
+
+      0%,
+      100% {
+        opacity: 0.65;
+      }
+
+      50% {
+        opacity: 0.95;
+      }
     }
 
-    @media (hover: none), (pointer: coarse) {
+    @media (hover: none),
+    (pointer: coarse) {
       #heroSpotlight {
         display: none;
       }
@@ -405,10 +444,12 @@
         background-position: 120% 0;
         -webkit-text-fill-color: transparent;
       }
+
       75% {
         background-position: -30% 0;
         -webkit-text-fill-color: transparent;
       }
+
       100% {
         background-position: -30% 0;
         -webkit-text-fill-color: currentColor;
@@ -592,8 +633,13 @@
     }
 
     @keyframes marqueeScroll {
-      0% { transform: translate3d(0, 0, 0); }
-      100% { transform: translate3d(-50%, 0, 0); }
+      0% {
+        transform: translate3d(0, 0, 0);
+      }
+
+      100% {
+        transform: translate3d(-50%, 0, 0);
+      }
     }
 
     .marquee-pill {
@@ -928,7 +974,7 @@
       }
     }
 
-    .pow-card > * {
+    .pow-card>* {
       position: relative;
       z-index: 1;
     }
@@ -946,6 +992,7 @@
         opacity: 0;
         transform: translateY(10px) scale(0.985);
       }
+
       to {
         opacity: 1;
         transform: translateY(0) scale(1);
@@ -1016,6 +1063,32 @@
       height: 24px;
       object-fit: contain;
       border-radius: 4px;
+    }
+
+    .pow-logo-link svg {
+      width: 18px;
+      height: 18px;
+      color: var(--emerald);
+      flex-shrink: 0;
+    }
+
+    .pow-visit-link {
+      margin-top: auto;
+      padding-top: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--gold);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      width: fit-content;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .pow-visit-link:hover {
+      border-bottom-color: var(--gold);
+      transform: translateX(2px);
     }
 
     .pow-logo-fallback {
@@ -1106,6 +1179,7 @@
 
     /* Responsive */
     @media (max-width: 860px) {
+
       .hero-grid,
       .pitch-box,
       .pow-grid {
@@ -1199,6 +1273,7 @@
 
     /* Reduced Motion */
     @media (prefers-reduced-motion: reduce) {
+
       .hero::before,
       .marquee-track,
       .pow-card.tab-entering {
@@ -1265,18 +1340,27 @@
     }
   </style>
 </head>
+
 <body>
   <canvas id="bgBubblesCanvas" aria-hidden="true"></canvas>
   <header class="topbar">
     <div class="container topbar-inner">
       <a href="#top" class="brand">Messi Boi</a>
       <div class="topbar-actions">
-        <a class="btn topbar-social" href="https://x.com/messi_boii" target="_blank" rel="noopener noreferrer" aria-label="X profile @messi_boii">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        <a class="btn topbar-social" href="https://x.com/messi_boii" target="_blank" rel="noopener noreferrer"
+          aria-label="X profile @messi_boii">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path
+              d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+          </svg>
           <span>@messi_boii</span>
         </a>
-        <a class="btn topbar-social" href="https://t.me/Messi_boi" target="_blank" rel="noopener noreferrer" aria-label="Telegram @Messi_boi">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+        <a class="btn topbar-social" href="https://t.me/Messi_boi" target="_blank" rel="noopener noreferrer"
+          aria-label="Telegram @Messi_boi">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path
+              d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z" />
+          </svg>
           <span>@Messi_boi</span>
         </a>
         <button type="button" class="btn" id="themeToggle" aria-label="Toggle dark or light mode">
@@ -1296,16 +1380,20 @@
       <div class="container hero-grid">
         <div>
           <div class="profile-badge-row hero-reveal">
-            <a class="profile-avatar-link" href="https://x.com/messi_boii" target="_blank" rel="noopener noreferrer" aria-label="Messi Boi on X (@messi_boii)">
-              <img src="https://unavatar.io/twitter/messi_boii" alt="Messi Boi (@messi_boii) avatar" onerror="this.style.display='none';this.nextElementSibling.style.display='grid';" />
+            <a class="profile-avatar-link" href="https://x.com/messi_boii" target="_blank" rel="noopener noreferrer"
+              aria-label="Messi Boi on X (@messi_boii)">
+              <img src="https://unavatar.io/twitter/messi_boii" alt="Messi Boi (@messi_boii) avatar"
+                onerror="this.style.display='none';this.nextElementSibling.style.display='grid';" />
               <span class="profile-avatar-fallback" aria-hidden="true">M</span>
             </a>
             <div>
               <div class="eyebrow">AI Engineer &amp; Web3 Operator</div>
               <div class="profile-handle-sub">
-                <a class="handle-link" href="https://x.com/messi_boii" target="_blank" rel="noopener noreferrer">@messi_boii</a>
+                <a class="handle-link" href="https://x.com/messi_boii" target="_blank"
+                  rel="noopener noreferrer">@messi_boii</a>
                 &middot;
-                <a class="handle-link" href="https://t.me/Messi_boi" target="_blank" rel="noopener noreferrer">t.me/Messi_boi</a>
+                <a class="handle-link" href="https://t.me/Messi_boi" target="_blank"
+                  rel="noopener noreferrer">t.me/Messi_boi</a>
               </div>
             </div>
           </div>
@@ -1317,37 +1405,53 @@
           </div>
 
           <p class="hero-subtitle hero-reveal">
-            <span class="hero-shimmer-phrase">AI &amp; workflow automation</span> engineer, <span class="hero-shimmer-phrase">Web3 &amp; DeSci</span> operator, and enterprise software engineer.
+            <span class="hero-shimmer-phrase">AI &amp; workflow automation</span> engineer, <span
+              class="hero-shimmer-phrase">Web3 &amp; DeSci</span> operator, and enterprise software engineer.
             Building multi-agent pipelines, decentralized science ecosystems, and practical automation systems.
           </p>
 
           <div class="hero-cta-row hero-reveal">
-            <a class="btn btn-primary magnetic-btn" href="https://x.com/messi_boii" target="_blank" rel="noopener noreferrer">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            <a class="btn btn-primary magnetic-btn" href="https://x.com/messi_boii" target="_blank"
+              rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+              </svg>
               <span>DM on X (@messi_boii)</span>
             </a>
             <a class="btn magnetic-btn" href="https://t.me/Messi_boi" target="_blank" rel="noopener noreferrer">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z" />
+              </svg>
               <span>Telegram (@Messi_boi)</span>
             </a>
             <a class="btn" href="#proof-of-work">Proof of Work</a>
           </div>
 
           <div class="authority-strip" aria-label="Authority Highlights">
-            <span class="authority-pill"><span class="authority-dot" aria-hidden="true"></span>Forbes Magazine · 30 Under 30 (2024)</span>
-            <span class="authority-pill"><span class="authority-dot" aria-hidden="true"></span>World of DeSci @DEVCON VIII</span>
-            <span class="authority-pill"><span class="authority-dot" aria-hidden="true"></span>AI Agents &amp; Business Automation</span>
-            <span class="authority-pill"><span class="authority-dot" aria-hidden="true"></span>Enterprise IT · Accenture</span>
+            <span class="authority-pill"><span class="authority-dot" aria-hidden="true"></span>Forbes Magazine · 30
+              Under 30 (2024)</span>
+            <span class="authority-pill"><span class="authority-dot" aria-hidden="true"></span>World of DeSci @DEVCON
+              VIII</span>
+            <span class="authority-pill"><span class="authority-dot" aria-hidden="true"></span>AI Agents &amp; Business
+              Automation</span>
+            <span class="authority-pill"><span class="authority-dot" aria-hidden="true"></span>Enterprise IT ·
+              Accenture</span>
           </div>
         </div>
 
         <aside class="royal-card hero-reveal" aria-label="Core Focus Areas">
           <h2 class="royal-card-title">Core Focus</h2>
           <ul class="pillar-list">
-            <li><span class="pillar-dot" aria-hidden="true"></span><span><strong>AI &amp; Workflow Automation:</strong> Multi-agent pipelines, n8n + Docker orchestration, WhatsApp &amp; Telegram bots.</span></li>
-            <li><span class="pillar-dot" aria-hidden="true"></span><span><strong>Web3 &amp; DeSci Operations:</strong> Community architecture, QA, partner strategy, and ecosystem events.</span></li>
-            <li><span class="pillar-dot" aria-hidden="true"></span><span><strong>Events, Media &amp; Education:</strong> Bilingual English &amp; Marathi content on Bitcoin, Web3, and AI.</span></li>
-            <li><span class="pillar-dot" aria-hidden="true"></span><span><strong>Enterprise IT Foundation:</strong> Software engineering, enterprise SQL, and structured data systems.</span></li>
+            <li><span class="pillar-dot" aria-hidden="true"></span><span><strong>AI &amp; Workflow Automation:</strong>
+                Multi-agent pipelines, n8n + Docker orchestration, WhatsApp &amp; Telegram bots.</span></li>
+            <li><span class="pillar-dot" aria-hidden="true"></span><span><strong>Web3 &amp; DeSci Operations:</strong>
+                Community architecture, QA, partner strategy, and ecosystem events.</span></li>
+            <li><span class="pillar-dot" aria-hidden="true"></span><span><strong>Events, Media &amp; Education:</strong>
+                Bilingual English &amp; Marathi content on Bitcoin, Web3, and AI.</span></li>
+            <li><span class="pillar-dot" aria-hidden="true"></span><span><strong>Enterprise IT Foundation:</strong>
+                Software engineering, enterprise SQL, and structured data systems.</span></li>
           </ul>
         </aside>
       </div>
@@ -1382,27 +1486,33 @@
             </a>
 
             <!-- Duplicate track for seamless infinite marquee -->
-            <a class="marquee-pill" href="https://www.forbes.com" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1">
+            <a class="marquee-pill" href="https://www.forbes.com" target="_blank" rel="noopener noreferrer"
+              aria-hidden="true" tabindex="-1">
               <span class="marquee-pill-icon">F</span>
               <span>Forbes</span>
             </a>
-            <a class="marquee-pill" href="https://www.accenture.com" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1">
+            <a class="marquee-pill" href="https://www.accenture.com" target="_blank" rel="noopener noreferrer"
+              aria-hidden="true" tabindex="-1">
               <span class="marquee-pill-icon">&gt;</span>
               <span>Accenture</span>
             </a>
-            <a class="marquee-pill" href="https://axondao.io" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1">
+            <a class="marquee-pill" href="https://axondao.io" target="_blank" rel="noopener noreferrer"
+              aria-hidden="true" tabindex="-1">
               <span class="marquee-pill-icon">AX</span>
               <span>AxonDAO</span>
             </a>
-            <a class="marquee-pill" href="https://arkreen.com" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1">
+            <a class="marquee-pill" href="https://arkreen.com" target="_blank" rel="noopener noreferrer"
+              aria-hidden="true" tabindex="-1">
               <span class="marquee-pill-icon">AK</span>
               <span>Arkreen Network</span>
             </a>
-            <a class="marquee-pill" href="https://desci.asia" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1">
+            <a class="marquee-pill" href="https://desci.asia" target="_blank" rel="noopener noreferrer"
+              aria-hidden="true" tabindex="-1">
               <span class="marquee-pill-icon">DA</span>
               <span>DeSci Asia</span>
             </a>
-            <a class="marquee-pill" href="https://x.com/messi_boii" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1">
+            <a class="marquee-pill" href="https://x.com/messi_boii" target="_blank" rel="noopener noreferrer"
+              aria-hidden="true" tabindex="-1">
               <span class="marquee-pill-icon">DT</span>
               <span>Desync Talks</span>
             </a>
@@ -1436,12 +1546,20 @@
               Tell me what slows your team down. Reach out directly on X or Telegram to map out your automation system.
             </p>
             <div class="pitch-cta-stack">
-              <a class="btn-gold magnetic-btn" href="https://x.com/messi_boii" target="_blank" rel="noopener noreferrer">
-                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+              <a class="btn-gold magnetic-btn" href="https://x.com/messi_boii" target="_blank"
+                rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                </svg>
                 <span>DM on X (@messi_boii)</span>
               </a>
-              <a class="btn-outline-gold magnetic-btn" href="https://t.me/Messi_boi" target="_blank" rel="noopener noreferrer">
-                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+              <a class="btn-outline-gold magnetic-btn" href="https://t.me/Messi_boi" target="_blank"
+                rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z" />
+                </svg>
                 <span>Message on Telegram (@Messi_boi)</span>
               </a>
             </div>
@@ -1455,12 +1573,13 @@
         <div class="orbs-header">
           <div>
             <div class="eyebrow">Physics Playground</div>
-            <h2 id="orbs-heading">Interactive Stack &amp; Ecosystems &mdash; Move Your Cursor</h2>
+            <h2 id="orbs-heading">Interactive Stack &amp; Ecosystems</h2>
           </div>
           <span class="orbs-hint">Hover or tap to repel the floating nodes</span>
         </div>
         <div class="orbs-canvas-wrap">
-          <canvas id="orbsCanvas" aria-label="Interactive physics orbs for AI Agents, n8n, Docker, SQL, DeSci, Web3, Forbes Web3, AxonDAO, and Automation"></canvas>
+          <canvas id="orbsCanvas"
+            aria-label="Interactive physics orbs for AI Agents, n8n, Docker, SQL, DeSci, Web3, Forbes Web3, AxonDAO, and Automation"></canvas>
         </div>
       </div>
     </section>
@@ -1473,11 +1592,16 @@
             <h2 id="pow-heading">Proof of Work</h2>
           </div>
           <div class="filter-tabs" role="tablist" aria-label="Filter proof of work by category">
-            <button type="button" class="filter-tab active" data-filter="all" role="tab" aria-selected="true">All</button>
-            <button type="button" class="filter-tab" data-filter="web3-desci" role="tab" aria-selected="false">Web3 &amp; DeSci</button>
-            <button type="button" class="filter-tab" data-filter="ai-automation" role="tab" aria-selected="false">AI &amp; Automation</button>
-            <button type="button" class="filter-tab" data-filter="events-media" role="tab" aria-selected="false">Events &amp; Media</button>
-            <button type="button" class="filter-tab" data-filter="enterprise-it" role="tab" aria-selected="false">Enterprise IT</button>
+            <button type="button" class="filter-tab active" data-filter="all" role="tab"
+              aria-selected="true">All</button>
+            <button type="button" class="filter-tab" data-filter="web3-desci" role="tab" aria-selected="false">Web3
+              &amp; DeSci</button>
+            <button type="button" class="filter-tab" data-filter="ai-automation" role="tab" aria-selected="false">AI
+              &amp; Automation</button>
+            <button type="button" class="filter-tab" data-filter="events-media" role="tab" aria-selected="false">Events
+              &amp; Media</button>
+            <button type="button" class="filter-tab" data-filter="enterprise-it" role="tab"
+              aria-selected="false">Enterprise IT</button>
           </div>
         </div>
 
@@ -1488,20 +1612,24 @@
                 <span class="pow-badge">Web3 &amp; DeSci · AI &amp; Automation</span>
               </div>
               <div class="pow-logos">
-                <a class="pow-logo-link" href="https://axondao.io" target="_blank" rel="noopener noreferrer" title="AxonDAO Official Website" aria-label="Visit AxonDAO official website">
-                  <img src="https://www.google.com/s2/favicons?domain=axondao.io&sz=128" alt="AxonDAO logo" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid';" />
+                <a class="pow-logo-link" href="https://axondao.io" target="_blank" rel="noopener noreferrer"
+                  title="AxonDAO Official Website" aria-label="Visit AxonDAO official website">
+                  <img src="https://www.google.com/s2/favicons?domain=axondao.io&sz=128" alt="AxonDAO logo"
+                    loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid';" />
                   <span class="pow-logo-fallback" aria-hidden="true">AX</span>
                 </a>
               </div>
             </div>
             <h3>AxonDAO &amp; AxonOS</h3>
             <p>
-              Core operations and technical testing across decentralized science infrastructure and automated intelligence feeds.
+              Core operations and technical testing across decentralized science infrastructure and automated
+              intelligence feeds.
             </p>
             <ul class="pow-highlights">
               <li>Community operations and structured QA testing across product releases.</li>
               <li>Automated RSS-to-Telegram and Slack science &amp; security alert workflows using Docker + n8n.</li>
             </ul>
+            <a class="pow-visit-link" href="https://axondao.io" target="_blank" rel="noopener noreferrer">Visit axondao.io &#8599;</a>
           </article>
 
           <article class="pow-card" data-categories="web3-desci">
@@ -1510,15 +1638,18 @@
                 <span class="pow-badge">Web3 &amp; DeSci</span>
               </div>
               <div class="pow-logos">
-                <a class="pow-logo-link" href="https://www.forbes.com" target="_blank" rel="noopener noreferrer" title="Forbes Official Website" aria-label="Visit Forbes official website">
-                  <img src="https://www.google.com/s2/favicons?domain=forbes.com&sz=128" alt="Forbes logo" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid';" />
+                <a class="pow-logo-link" href="https://www.forbes.com" target="_blank" rel="noopener noreferrer"
+                  title="Forbes Official Website" aria-label="Visit Forbes official website">
+                  <img src="https://www.google.com/s2/favicons?domain=forbes.com&sz=128" alt="Forbes logo"
+                    loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid';" />
                   <span class="pow-logo-fallback" aria-hidden="true">F</span>
                 </a>
               </div>
             </div>
             <h3>Forbes</h3>
             <div class="pow-project-name">Forbes Web3</div>
-            <div class="pow-feature-line">Named &amp; Featured in Forbes Magazine (30 Under 30, 2024) &mdash; Forbes Legacy Members</div>
+            <div class="pow-feature-line">Named &amp; Featured in Forbes Magazine (30 Under 30, 2024) &mdash; Forbes
+              Legacy Members</div>
             <p>
               Legacy Pass member &amp; operator contributing to ecosystem growth and collaborative strategy.
             </p>
@@ -1526,6 +1657,7 @@
               <li>Community strategy and cross-ecosystem partner engagement.</li>
               <li>Active participation and contribution in roadmap workshops.</li>
             </ul>
+            <a class="pow-visit-link" href="https://www.forbes.com" target="_blank" rel="noopener noreferrer">Visit forbes.com &#8599;</a>
           </article>
 
           <article class="pow-card" data-categories="web3-desci">
@@ -1534,8 +1666,9 @@
                 <span class="pow-badge">Web3 &amp; DeSci</span>
               </div>
               <div class="pow-logos">
-                <a class="pow-logo-link" href="https://arkreen.com" target="_blank" rel="noopener noreferrer" title="Arkreen Network Official Website" aria-label="Visit Arkreen Network official website">
-                  <span class="pow-logo-fallback always" aria-hidden="true">AK</span>
+                <a class="pow-logo-link" href="https://arkreen.com" target="_blank" rel="noopener noreferrer"
+                  title="Arkreen Network Official Website" aria-label="Visit Arkreen Network official website">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg>
                 </a>
               </div>
             </div>
@@ -1547,6 +1680,7 @@
               <li>Authored GreenBTC operational guides for community onboarding.</li>
               <li>Supported renewable-energy Web3 community initiatives.</li>
             </ul>
+            <a class="pow-visit-link" href="https://arkreen.com" target="_blank" rel="noopener noreferrer">Visit arkreen.com &#8599;</a>
           </article>
 
           <article class="pow-card" data-categories="events-media web3-desci">
@@ -1555,11 +1689,13 @@
                 <span class="pow-badge">Events &amp; Media · Web3 &amp; DeSci</span>
               </div>
               <div class="pow-logos">
-                <a class="pow-logo-link" href="https://desci.asia" target="_blank" rel="noopener noreferrer" title="DeSci Asia Official Website" aria-label="Visit DeSci Asia official website">
-                  <span class="pow-logo-fallback always" aria-hidden="true">DA</span>
+                <a class="pow-logo-link" href="https://desci.asia" target="_blank" rel="noopener noreferrer"
+                  title="DeSci Asia Official Website" aria-label="Visit DeSci Asia official website">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a13.5 13.5 0 0 1 0 18M12 3a13.5 13.5 0 0 0 0 18"/></svg>
                 </a>
-                <a class="pow-logo-link" href="https://x.com/messi_boii" target="_blank" rel="noopener noreferrer" title="Desync Talks (@messi_boii)" aria-label="Visit Desync Talks via @messi_boii on X">
-                  <span class="pow-logo-fallback always" aria-hidden="true">DT</span>
+                <a class="pow-logo-link" href="https://x.com/messi_boii" target="_blank" rel="noopener noreferrer"
+                  title="Desync Talks (@messi_boii)" aria-label="Visit Desync Talks via @messi_boii on X">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
                 </a>
               </div>
             </div>
@@ -1571,6 +1707,7 @@
               <li>Founder of Desync Talks.</li>
               <li>Co-organizer, host, and speaker at World of DeSci @DEVCON VIII, India (Mumbai).</li>
             </ul>
+            <a class="pow-visit-link" href="https://desci.asia" target="_blank" rel="noopener noreferrer">Visit desci.asia &#8599;</a>
           </article>
 
           <article class="pow-card" data-categories="web3-desci">
@@ -1579,8 +1716,9 @@
                 <span class="pow-badge">Web3 &amp; DeSci</span>
               </div>
               <div class="pow-logos">
-                <a class="pow-logo-link" href="https://x.com/messi_boii" target="_blank" rel="noopener noreferrer" title="AyurLib (@messi_boii)" aria-label="Visit AyurLib updates via @messi_boii on X">
-                  <span class="pow-logo-fallback always" aria-hidden="true">AL</span>
+                <a class="pow-logo-link" href="https://x.com/messi_boii" target="_blank" rel="noopener noreferrer"
+                  title="AyurLib (@messi_boii)" aria-label="Visit AyurLib updates via @messi_boii on X">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
                 </a>
               </div>
             </div>
@@ -1599,8 +1737,10 @@
                 <span class="pow-badge">AI &amp; Automation</span>
               </div>
               <div class="pow-logos">
-                <a class="pow-logo-link" href="https://x.com/messi_boii" target="_blank" rel="noopener noreferrer" title="AI &amp; Automation Builds (@messi_boii)" aria-label="Visit AI and Automation Builds via @messi_boii on X">
-                  <span class="pow-logo-fallback always" aria-hidden="true">AI</span>
+                <a class="pow-logo-link" href="https://x.com/messi_boii" target="_blank" rel="noopener noreferrer"
+                  title="AI &amp; Automation Builds (@messi_boii)"
+                  aria-label="Visit AI and Automation Builds via @messi_boii on X">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M19 17l.9 2.1L22 20l-2.1.9L19 23l-.9-2.1L16 20l2.1-.9L19 17z"/></svg>
                 </a>
               </div>
             </div>
@@ -1610,7 +1750,8 @@
             </p>
             <ul class="pow-highlights">
               <li>Multi-agent AI community moderation workflows (Hermes Agent + n8n).</li>
-              <li>AI architectural visualization bot concepts (2D floor plans &amp; 3D walkthroughs via WhatsApp/Telegram).</li>
+              <li>AI architectural visualization bot concepts (2D floor plans &amp; 3D walkthroughs via
+                WhatsApp/Telegram).</li>
               <li>QR-linked blockchain product verification concepts &amp; automated crypto copy-trading analytics.</li>
             </ul>
           </article>
@@ -1621,8 +1762,9 @@
                 <span class="pow-badge">Events &amp; Media</span>
               </div>
               <div class="pow-logos">
-                <a class="pow-logo-link" href="https://x.com/messi_boii" target="_blank" rel="noopener noreferrer" title="Educational Content (@messi_boii)" aria-label="Visit Educational Content via @messi_boii on X">
-                  <span class="pow-logo-fallback always" aria-hidden="true">EC</span>
+                <a class="pow-logo-link" href="https://x.com/messi_boii" target="_blank" rel="noopener noreferrer"
+                  title="Educational Content (@messi_boii)" aria-label="Visit Educational Content via @messi_boii on X">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
                 </a>
               </div>
             </div>
@@ -1642,8 +1784,9 @@
                 <span class="pow-badge">Enterprise IT</span>
               </div>
               <div class="pow-logos">
-                <a class="pow-logo-link" href="https://www.accenture.com" target="_blank" rel="noopener noreferrer" title="Accenture Official Website" aria-label="Visit Accenture official website">
-                  <span class="pow-logo-fallback always" aria-hidden="true">&gt;</span>
+                <a class="pow-logo-link" href="https://www.accenture.com" target="_blank" rel="noopener noreferrer"
+                  title="Accenture Official Website" aria-label="Visit Accenture official website">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="8 5 17 12 8 19"/></svg>
                 </a>
               </div>
             </div>
@@ -1654,6 +1797,7 @@
             <ul class="pow-highlights">
               <li>Software engineering, enterprise SQL, and production data systems.</li>
             </ul>
+            <a class="pow-visit-link" href="https://www.accenture.com" target="_blank" rel="noopener noreferrer">Visit accenture.com &#8599;</a>
           </article>
         </div>
       </div>
@@ -1664,8 +1808,10 @@
     <div class="container footer-inner">
       <div class="footer-links">
         <span>Messi Boi</span>
-        <a class="handle-link" href="https://x.com/messi_boii" target="_blank" rel="noopener noreferrer">X: @messi_boii</a>
-        <a class="handle-link" href="https://t.me/Messi_boi" target="_blank" rel="noopener noreferrer">Telegram: @Messi_boi</a>
+        <a class="handle-link" href="https://x.com/messi_boii" target="_blank" rel="noopener noreferrer">X:
+          @messi_boii</a>
+        <a class="handle-link" href="https://t.me/Messi_boi" target="_blank" rel="noopener noreferrer">Telegram:
+          @Messi_boi</a>
       </div>
       <span>AI Engineer &amp; Proof-of-Work Portfolio</span>
     </div>
@@ -2114,4 +2260,5 @@
     })();
   </script>
 </body>
+
 </html>
