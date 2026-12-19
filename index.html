@@ -1,3 +1,4 @@
+<!-- DESIGN & ANIMATION LOCKED: Future monthly updates must ONLY add/update Proof-of-Work items and NEVER alter or remove the theme, bubbles canvas, GSAP/Lenis animations, navbar, or privacy rules. -->
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
@@ -195,6 +196,15 @@
       overflow: hidden;
       padding: 60px 0 36px;
       border-bottom: 1px solid var(--border);
+    }
+
+    #heroBubblesCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
     }
 
     .hero::before {
@@ -1047,6 +1057,7 @@
 
   <main id="top">
     <section class="hero">
+      <canvas id="heroBubblesCanvas" aria-hidden="true"></canvas>
       <div class="container hero-grid">
         <div>
           <div class="profile-badge-row hero-reveal">
@@ -1484,11 +1495,11 @@
         });
       });
 
-      // GSAP + Lenis Motion Engine (wrapped in prefers-reduced-motion check)
-      if (!prefersReducedMotion && window.gsap && window.ScrollTrigger) {
+      // GSAP + Lenis Motion Engine
+      if (window.gsap && window.ScrollTrigger) {
         gsap.registerPlugin(ScrollTrigger);
 
-        if (window.Lenis) {
+        if (window.Lenis && !prefersReducedMotion) {
           const lenis = new Lenis({
             duration: 1.15,
             easing: function (t) {
@@ -1525,7 +1536,7 @@
         cards.forEach(function (card) {
           gsap.fromTo(
             card,
-            { rotateX: 14, y: 34, opacity: 0.7 },
+            { rotateX: 14, y: 34, opacity: 0.72 },
             {
               rotateX: 0,
               y: 0,
@@ -1542,8 +1553,8 @@
         });
       }
 
-      // Lerp-Smoothed Cursor-Tracking Spotlight + Magnetic CTAs (Desktop Fine Pointer Only)
-      if (!prefersReducedMotion && isFinePointer) {
+      // Lerp-Smoothed Cursor-Tracking Spotlight + Magnetic CTAs (Desktop Fine Pointer)
+      if (isFinePointer) {
         cards.forEach(function (card) {
           let targetX = 0, targetY = 0, curX = 0, curY = 0, hovering = false, rafId = null;
 
@@ -1595,7 +1606,78 @@
         });
       }
 
-      // Signature 3: Interactive Physics Ecosystem & Skill Orbs (Mouse + Touch Tap)
+      // Hero Ambient Floating Emerald/Gold Bubbles
+      const heroCanvas = document.getElementById("heroBubblesCanvas");
+      if (heroCanvas && heroCanvas.parentElement) {
+        const hCtx = heroCanvas.getContext("2d");
+        const heroEl = heroCanvas.parentElement;
+        let hw = 0, hh = 0, hBubbles = [];
+
+        function resizeHeroBubbles() {
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          hw = heroEl.clientWidth;
+          hh = heroEl.clientHeight;
+          heroCanvas.width = hw * dpr;
+          heroCanvas.height = hh * dpr;
+          hCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        function initHeroBubbles() {
+          const count = hw < 640 ? 12 : 20;
+          hBubbles = [];
+          for (let i = 0; i < count; i++) {
+            hBubbles.push({
+              x: Math.random() * hw,
+              y: Math.random() * hh,
+              r: Math.random() * 14 + 6,
+              vx: (Math.random() - 0.5) * 0.35,
+              vy: -(Math.random() * 0.45 + 0.2),
+              isGold: i % 2 === 0,
+              alpha: Math.random() * 0.16 + 0.08
+            });
+          }
+        }
+
+        function tickHeroBubbles() {
+          hCtx.clearRect(0, 0, hw, hh);
+          const isDark = root.getAttribute("data-theme") === "dark";
+
+          for (let i = 0; i < hBubbles.length; i++) {
+            const b = hBubbles[i];
+            b.x += b.vx;
+            b.y += b.vy;
+
+            if (b.y + b.r < -10) {
+              b.y = hh + b.r + 10;
+              b.x = Math.random() * hw;
+            }
+            if (b.x - b.r < -10) b.x = hw + b.r;
+            if (b.x + b.r > hw + 10) b.x = -b.r;
+
+            hCtx.beginPath();
+            hCtx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+            if (b.isGold) {
+              hCtx.fillStyle = "rgba(212, 175, 106, " + b.alpha.toFixed(3) + ")";
+              hCtx.strokeStyle = "rgba(212, 175, 106, " + (b.alpha * 1.8).toFixed(3) + ")";
+            } else {
+              hCtx.fillStyle = isDark ? "rgba(28, 118, 92, " + (b.alpha * 1.4).toFixed(3) + ")" : "rgba(11, 59, 46, " + b.alpha.toFixed(3) + ")";
+              hCtx.strokeStyle = isDark ? "rgba(64, 172, 138, " + (b.alpha * 1.6).toFixed(3) + ")" : "rgba(11, 59, 46, " + (b.alpha * 1.5).toFixed(3) + ")";
+            }
+            hCtx.fill();
+            hCtx.lineWidth = 1;
+            hCtx.stroke();
+          }
+
+          requestAnimationFrame(tickHeroBubbles);
+        }
+
+        resizeHeroBubbles();
+        initHeroBubbles();
+        requestAnimationFrame(tickHeroBubbles);
+        window.addEventListener("resize", resizeHeroBubbles);
+      }
+
+      // Signature 3: Interactive Physics Ecosystem & Skill Orbs (Freely Roaming + Mouse/Tap Repulsion)
       const orbsCanvas = document.getElementById("orbsCanvas");
       if (orbsCanvas) {
         const ctx = orbsCanvas.getContext("2d");
@@ -1614,19 +1696,21 @@
         }
 
         function initOrbs() {
-          const baseRadius = w < 640 ? 28 : 36;
+          const baseRadius = w < 640 ? 29 : 38;
           orbs = labels.map(function (label, idx) {
             const r = baseRadius + (label.length > 7 ? 7 : 0);
-            const cols = Math.max(3, Math.floor(w / (r * 2.5)));
+            const cols = Math.max(3, Math.floor(w / (r * 2.4)));
             const col = idx % cols;
             const row = Math.floor(idx / cols);
+            const angle = (idx * 0.9) + Math.random() * 0.8;
+            const speed = 0.75 + Math.random() * 0.45;
             return {
               label: label,
               r: r,
-              x: Math.min(w - r - 10, Math.max(r + 10, (col + 0.7) * (w / cols))),
-              y: Math.min(h - r - 10, Math.max(r + 10, (row + 0.8) * (h / 3))),
-              vx: (Math.random() - 0.5) * 0.9,
-              vy: (Math.random() - 0.5) * 0.9
+              x: Math.min(w - r - 12, Math.max(r + 12, (col + 0.65) * (w / cols))),
+              y: Math.min(h - r - 12, Math.max(r + 12, (row + 0.75) * (h / 3))),
+              vx: Math.cos(angle) * speed,
+              vy: Math.sin(angle) * speed
             };
           });
         }
@@ -1664,60 +1748,63 @@
           ctx.clearRect(0, 0, w, h);
           const isDark = root.getAttribute("data-theme") === "dark";
           const fillCol = isDark ? "rgba(18, 51, 40, 0.92)" : "rgba(255, 255, 255, 0.95)";
-          const strokeCol = isDark ? "rgba(212, 175, 106, 0.68)" : "rgba(198, 161, 91, 0.85)";
+          const strokeCol = isDark ? "rgba(212, 175, 106, 0.72)" : "rgba(198, 161, 91, 0.88)";
           const textCol = isDark ? "#F4F1EA" : "#0B3B2E";
 
-          if (!prefersReducedMotion) {
-            for (let i = 0; i < orbs.length; i++) {
-              const a = orbs[i];
+          for (let i = 0; i < orbs.length; i++) {
+            const a = orbs[i];
 
-              // Gentle cursor/tap repulsion with Lerp damping
-              if (pointer.active) {
-                const dxP = a.x - pointer.x;
-                const dyP = a.y - pointer.y;
-                const distP = Math.hypot(dxP, dyP);
-                const repelRadius = a.r + 75;
-                if (distP < repelRadius && distP > 0.01) {
-                  const force = ((repelRadius - distP) / repelRadius) * 1.15;
-                  a.vx += (dxP / distP) * force;
-                  a.vy += (dyP / distP) * force;
-                }
+            // Cursor/tap repulsion
+            if (pointer.active) {
+              const dxP = a.x - pointer.x;
+              const dyP = a.y - pointer.y;
+              const distP = Math.hypot(dxP, dyP);
+              const repelRadius = a.r + 85;
+              if (distP < repelRadius && distP > 0.01) {
+                const force = ((repelRadius - distP) / repelRadius) * 1.45;
+                a.vx += (dxP / distP) * force;
+                a.vy += (dyP / distP) * force;
               }
-
-              // Soft orb-to-orb collision
-              for (let j = i + 1; j < orbs.length; j++) {
-                const b = orbs[j];
-                const dx = b.x - a.x;
-                const dy = b.y - a.y;
-                const dist = Math.hypot(dx, dy);
-                const minDist = a.r + b.r + 6;
-                if (dist < minDist && dist > 0.01) {
-                  const overlap = (minDist - dist) * 0.04;
-                  const nx = dx / dist;
-                  const ny = dy / dist;
-                  a.vx -= nx * overlap;
-                  a.vy -= ny * overlap;
-                  b.vx += nx * overlap;
-                  b.vy += ny * overlap;
-                }
-              }
-
-              // Velocity damping + gentle drift floor
-              a.vx *= 0.985;
-              a.vy *= 0.985;
-              if (Math.hypot(a.vx, a.vy) < 0.25) {
-                a.vx += (Math.random() - 0.5) * 0.06;
-                a.vy += (Math.random() - 0.5) * 0.06;
-              }
-
-              a.x += a.vx;
-              a.y += a.vy;
-
-              if (a.x - a.r < 6) { a.x = a.r + 6; a.vx = Math.abs(a.vx) * 0.85; }
-              if (a.x + a.r > w - 6) { a.x = w - a.r - 6; a.vx = -Math.abs(a.vx) * 0.85; }
-              if (a.y - a.r < 6) { a.y = a.r + 6; a.vy = Math.abs(a.vy) * 0.85; }
-              if (a.y + a.r > h - 6) { a.y = h - a.r - 6; a.vy = -Math.abs(a.vy) * 0.85; }
             }
+
+            // Soft orb-to-orb collision
+            for (let j = i + 1; j < orbs.length; j++) {
+              const b = orbs[j];
+              const dx = b.x - a.x;
+              const dy = b.y - a.y;
+              const dist = Math.hypot(dx, dy);
+              const minDist = a.r + b.r + 6;
+              if (dist < minDist && dist > 0.01) {
+                const overlap = (minDist - dist) * 0.055;
+                const nx = dx / dist;
+                const ny = dy / dist;
+                a.vx -= nx * overlap;
+                a.vy -= ny * overlap;
+                b.vx += nx * overlap;
+                b.vy += ny * overlap;
+              }
+            }
+
+            // Keep bubbles visibly roaming with steady speed floor & cap
+            a.vx *= 0.992;
+            a.vy *= 0.992;
+            const speed = Math.hypot(a.vx, a.vy);
+            if (speed < 0.55) {
+              const boost = 0.65 / (speed || 1);
+              a.vx = (a.vx || (Math.random() - 0.5)) * boost;
+              a.vy = (a.vy || (Math.random() - 0.5)) * boost;
+            } else if (speed > 4.2) {
+              a.vx = (a.vx / speed) * 4.2;
+              a.vy = (a.vy / speed) * 4.2;
+            }
+
+            a.x += a.vx;
+            a.y += a.vy;
+
+            if (a.x - a.r < 6) { a.x = a.r + 6; a.vx = Math.abs(a.vx); }
+            if (a.x + a.r > w - 6) { a.x = w - a.r - 6; a.vx = -Math.abs(a.vx); }
+            if (a.y - a.r < 6) { a.y = a.r + 6; a.vy = Math.abs(a.vy); }
+            if (a.y + a.r > h - 6) { a.y = h - a.r - 6; a.vy = -Math.abs(a.vy); }
           }
 
           for (let i = 0; i < orbs.length; i++) {
@@ -1737,22 +1824,15 @@
             ctx.fillText(o.label, o.x, o.y);
           }
 
-          if (!prefersReducedMotion) {
-            requestAnimationFrame(drawOrbs);
-          }
+          requestAnimationFrame(drawOrbs);
         }
 
         resizeOrbs();
         initOrbs();
-        if (prefersReducedMotion) {
-          drawOrbs();
-        } else {
-          requestAnimationFrame(drawOrbs);
-        }
+        requestAnimationFrame(drawOrbs);
 
         window.addEventListener("resize", function () {
           resizeOrbs();
-          if (prefersReducedMotion) drawOrbs();
         });
       }
     })();
