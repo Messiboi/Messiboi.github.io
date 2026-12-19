@@ -479,6 +479,80 @@
       line-height: 1.2;
     }
 
+    .pow-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .pow-logos {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .pow-logo-link {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1.5px solid color-mix(in srgb, var(--gold) 55%, var(--border));
+      background: var(--bg-subtle);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      transition: transform 0.16s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .pow-logo-link:hover {
+      transform: translateY(-1px) scale(1.04);
+      border-color: var(--gold);
+      box-shadow: 0 4px 12px rgba(184, 148, 79, 0.22);
+    }
+
+    .pow-logo-link img {
+      width: 24px;
+      height: 24px;
+      object-fit: contain;
+      border-radius: 4px;
+    }
+
+    .pow-logo-fallback {
+      display: none;
+      font-family: var(--font-serif);
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: 0.02em;
+    }
+
+    .pow-logo-fallback.always {
+      display: grid;
+      place-items: center;
+    }
+
+    .pow-project-name {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--gold);
+      letter-spacing: 0.02em;
+      margin-top: -6px;
+    }
+
+    .pow-feature-line {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      border-radius: 10px;
+      background: var(--gold-tint);
+      border: 1px solid color-mix(in srgb, var(--gold) 35%, transparent);
+      font-size: 0.84rem;
+      color: var(--navy);
+      font-weight: 600;
+    }
+
     .pow-card p {
       font-size: 0.94rem;
       color: var(--text-muted);
@@ -688,8 +762,16 @@
 
         <div class="pow-grid" id="powGrid">
           <article class="pow-card" data-categories="web3-desci ai-automation">
-            <div class="pow-meta">
-              <span class="pow-badge">Web3 &amp; DeSci · AI &amp; Automation</span>
+            <div class="pow-card-head">
+              <div class="pow-meta">
+                <span class="pow-badge">Web3 &amp; DeSci · AI &amp; Automation</span>
+              </div>
+              <div class="pow-logos">
+                <a class="pow-logo-link" href="https://axondao.io" target="_blank" rel="noopener noreferrer" title="AxonDAO Official Website" aria-label="Visit AxonDAO official website">
+                  <img src="https://www.google.com/s2/favicons?domain=axondao.io&sz=128" alt="AxonDAO logo" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid';" />
+                  <span class="pow-logo-fallback" aria-hidden="true">AX</span>
+                </a>
+              </div>
             </div>
             <h3>AxonDAO &amp; AxonOS</h3>
             <p>
@@ -702,10 +784,20 @@
           </article>
 
           <article class="pow-card" data-categories="web3-desci">
-            <div class="pow-meta">
-              <span class="pow-badge">Web3 &amp; DeSci</span>
+            <div class="pow-card-head">
+              <div class="pow-meta">
+                <span class="pow-badge">Web3 &amp; DeSci</span>
+              </div>
+              <div class="pow-logos">
+                <a class="pow-logo-link" href="https://www.forbes.com" target="_blank" rel="noopener noreferrer" title="Forbes Official Website" aria-label="Visit Forbes official website">
+                  <img src="https://www.google.com/s2/favicons?domain=forbes.com&sz=128" alt="Forbes logo" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid';" />
+                  <span class="pow-logo-fallback" aria-hidden="true">F</span>
+                </a>
+              </div>
             </div>
-            <h3>Forbes Web3</h3>
+            <h3>Forbes</h3>
+            <div class="pow-project-name">Forbes Web3</div>
+            <div class="pow-feature-line">Featured in Forbes Magazine &mdash; verification available upon direct DM.</div>
             <p>
               Legacy Pass member &amp; operator contributing to ecosystem growth and collaborative strategy.
             </p>
@@ -716,8 +808,16 @@
           </article>
 
           <article class="pow-card" data-categories="web3-desci">
-            <div class="pow-meta">
-              <span class="pow-badge">Web3 &amp; DeSci</span>
+            <div class="pow-card-head">
+              <div class="pow-meta">
+                <span class="pow-badge">Web3 &amp; DeSci</span>
+              </div>
+              <div class="pow-logos">
+                <a class="pow-logo-link" href="https://arkreen.com" target="_blank" rel="noopener noreferrer" title="Arkreen Network Official Website" aria-label="Visit Arkreen Network official website">
+                  <img src="https://www.google.com/s2/favicons?domain=arkreen.com&sz=128" alt="Arkreen Network logo" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid';" />
+                  <span class="pow-logo-fallback" aria-hidden="true">AK</span>
+                </a>
+              </div>
             </div>
             <h3>Arkreen Network</h3>
             <p>
@@ -730,8 +830,18 @@
           </article>
 
           <article class="pow-card" data-categories="events-media web3-desci">
-            <div class="pow-meta">
-              <span class="pow-badge">Events &amp; Media · Web3 &amp; DeSci</span>
+            <div class="pow-card-head">
+              <div class="pow-meta">
+                <span class="pow-badge">Events &amp; Media · Web3 &amp; DeSci</span>
+              </div>
+              <div class="pow-logos">
+                <a class="pow-logo-link" href="https://desci.asia" target="_blank" rel="noopener noreferrer" title="DeSci Asia Official Website" aria-label="Visit DeSci Asia official website">
+                  <span class="pow-logo-fallback always" aria-hidden="true">DA</span>
+                </a>
+                <a class="pow-logo-link" href="https://x.com/messi_boii" target="_blank" rel="noopener noreferrer" title="Desync Talks (@messi_boii)" aria-label="Visit Desync Talks via @messi_boii on X">
+                  <span class="pow-logo-fallback always" aria-hidden="true">DT</span>
+                </a>
+              </div>
             </div>
             <h3>DeSci Asia &amp; Desync Talks</h3>
             <p>
@@ -744,8 +854,15 @@
           </article>
 
           <article class="pow-card" data-categories="web3-desci">
-            <div class="pow-meta">
-              <span class="pow-badge">Web3 &amp; DeSci</span>
+            <div class="pow-card-head">
+              <div class="pow-meta">
+                <span class="pow-badge">Web3 &amp; DeSci</span>
+              </div>
+              <div class="pow-logos">
+                <a class="pow-logo-link" href="https://x.com/messi_boii" target="_blank" rel="noopener noreferrer" title="AyurLib (@messi_boii)" aria-label="Visit AyurLib updates via @messi_boii on X">
+                  <span class="pow-logo-fallback always" aria-hidden="true">AL</span>
+                </a>
+              </div>
             </div>
             <h3>AyurLib</h3>
             <p>
@@ -757,8 +874,15 @@
           </article>
 
           <article class="pow-card" data-categories="ai-automation">
-            <div class="pow-meta">
-              <span class="pow-badge">AI &amp; Automation</span>
+            <div class="pow-card-head">
+              <div class="pow-meta">
+                <span class="pow-badge">AI &amp; Automation</span>
+              </div>
+              <div class="pow-logos">
+                <a class="pow-logo-link" href="https://x.com/messi_boii" target="_blank" rel="noopener noreferrer" title="AI &amp; Automation Builds (@messi_boii)" aria-label="Visit AI and Automation Builds via @messi_boii on X">
+                  <span class="pow-logo-fallback always" aria-hidden="true">AI</span>
+                </a>
+              </div>
             </div>
             <h3>AI &amp; Automation Builds</h3>
             <p>
@@ -772,8 +896,15 @@
           </article>
 
           <article class="pow-card" data-categories="events-media">
-            <div class="pow-meta">
-              <span class="pow-badge">Events &amp; Media</span>
+            <div class="pow-card-head">
+              <div class="pow-meta">
+                <span class="pow-badge">Events &amp; Media</span>
+              </div>
+              <div class="pow-logos">
+                <a class="pow-logo-link" href="https://x.com/messi_boii" target="_blank" rel="noopener noreferrer" title="Educational Content (@messi_boii)" aria-label="Visit Educational Content via @messi_boii on X">
+                  <span class="pow-logo-fallback always" aria-hidden="true">EC</span>
+                </a>
+              </div>
             </div>
             <h3>Educational Content</h3>
             <p>
@@ -786,8 +917,16 @@
           </article>
 
           <article class="pow-card" data-categories="enterprise-it">
-            <div class="pow-meta">
-              <span class="pow-badge">Enterprise IT</span>
+            <div class="pow-card-head">
+              <div class="pow-meta">
+                <span class="pow-badge">Enterprise IT</span>
+              </div>
+              <div class="pow-logos">
+                <a class="pow-logo-link" href="https://www.accenture.com" target="_blank" rel="noopener noreferrer" title="Accenture Official Website" aria-label="Visit Accenture official website">
+                  <img src="https://www.google.com/s2/favicons?domain=accenture.com&sz=128" alt="Accenture logo" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid';" />
+                  <span class="pow-logo-fallback" aria-hidden="true">AC</span>
+                </a>
+              </div>
             </div>
             <h3>Accenture</h3>
             <p>
