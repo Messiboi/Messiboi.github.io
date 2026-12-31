@@ -1158,6 +1158,75 @@
       color: var(--gold);
     }
 
+    /* Tools & Tech Stack Section */
+    .stack-section {
+      padding: 0 0 64px;
+      max-width: 100%;
+      overflow-x: hidden;
+      overflow-x: clip;
+    }
+
+    .stack-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .stack-card {
+      position: relative;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-top: 2px solid color-mix(in srgb, var(--gold) 55%, var(--border));
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .stack-card:hover {
+        border-color: color-mix(in srgb, var(--gold) 70%, transparent);
+        box-shadow: 0 14px 32px rgba(0, 0, 0, 0.22);
+        transform: translateY(-2px);
+      }
+    }
+
+    .stack-card h3 {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--emerald);
+      line-height: 1.2;
+    }
+
+    .stack-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .stack-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--text);
+      background: var(--gold-tint);
+      border: 1px solid color-mix(in srgb, var(--gold) 34%, transparent);
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .stack-pill:hover {
+      border-color: var(--gold);
+      background: color-mix(in srgb, var(--gold) 22%, transparent);
+    }
+
     /* Footer */
     footer {
       border-top: 1px solid var(--border);
@@ -1186,7 +1255,8 @@
 
       .hero-grid,
       .pitch-box,
-      .pow-grid {
+      .pow-grid,
+      .stack-grid {
         grid-template-columns: 1fr;
       }
 
@@ -1324,7 +1394,8 @@
         border-bottom: 1px solid #C6A15B;
       }
 
-      .pow-card {
+      .pow-card,
+      .stack-card {
         break-inside: avoid;
         box-shadow: none;
         transform: none !important;
@@ -1797,6 +1868,67 @@
               <li>Software engineering, enterprise SQL, and production data systems.</li>
             </ul>
             <a class="pow-visit-link" href="https://www.accenture.com" target="_blank" rel="noopener noreferrer">Visit accenture.com &#8599;</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="stack-section" id="tech-stack" aria-labelledby="stack-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="eyebrow">Capabilities &amp; Tooling</div>
+            <h2 id="stack-heading">Tools &amp; Tech Stack</h2>
+          </div>
+        </div>
+
+        <div class="stack-grid">
+          <article class="stack-card">
+            <h3>AI &amp; LLMs</h3>
+            <div class="stack-pills">
+              <span class="stack-pill">Claude</span>
+              <span class="stack-pill">Gemini</span>
+              <span class="stack-pill">OpenAI</span>
+              <span class="stack-pill">OpenRouter</span>
+              <span class="stack-pill">MCP</span>
+              <span class="stack-pill">Multi-Agent Systems</span>
+              <span class="stack-pill">Prompt Engineering</span>
+            </div>
+          </article>
+
+          <article class="stack-card">
+            <h3>Automation &amp; Bots</h3>
+            <div class="stack-pills">
+              <span class="stack-pill">n8n</span>
+              <span class="stack-pill">Telegram Bot API</span>
+              <span class="stack-pill">WhatsApp Automation</span>
+              <span class="stack-pill">GitHub Actions</span>
+              <span class="stack-pill">Webhooks &amp; REST APIs</span>
+            </div>
+          </article>
+
+          <article class="stack-card">
+            <h3>Engineering, Data &amp; Cloud</h3>
+            <div class="stack-pills">
+              <span class="stack-pill">Python</span>
+              <span class="stack-pill">SQL</span>
+              <span class="stack-pill">Docker</span>
+              <span class="stack-pill">Git &amp; GitHub</span>
+              <span class="stack-pill">Playwright (QA)</span>
+              <span class="stack-pill">Railway</span>
+              <span class="stack-pill">Vercel</span>
+              <span class="stack-pill">CLI</span>
+            </div>
+          </article>
+
+          <article class="stack-card">
+            <h3>Web3 &amp; Blockchain</h3>
+            <div class="stack-pills">
+              <span class="stack-pill">Hyperledger Fabric</span>
+              <span class="stack-pill">Web3 &amp; DeSci Tooling</span>
+              <span class="stack-pill">ENS</span>
+              <span class="stack-pill">Ecosystem Ops</span>
+            </div>
           </article>
         </div>
       </div>
